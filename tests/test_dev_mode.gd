@@ -75,4 +75,5 @@ func test_one_export_per_platform_and_none_is_a_test_build() -> void:
 		names.append(preset_name)
 		assert_eq(presets.get_value(section, "custom_features", ""), "", "%s no trae ninguna característica especial" % preset_name)
 		i += 1
-	assert_eq(names, PackedStringArray(["Windows Desktop", "Android", "Linux", "Android Play"]))
+	# RF-758 (D-240): la web para itch.io es una plataforma más, tampoco de pruebas.
+	assert_eq(names, PackedStringArray(["Windows Desktop", "Android", "Linux", "Android Play", "Web"]))

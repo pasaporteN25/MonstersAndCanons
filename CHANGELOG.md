@@ -1,5 +1,9 @@
 # Novedades del juego
 
+## Versión 1.0.0, también para jugar en el navegador (T601)
+
+El juego deja de ser «beta»: Opciones dice **Versión 1.0.0** y, al abrirlo por primera vez, aparecen las Novedades de la 1.0. Además hay una **versión web** pensada para itch.io, que se juega en el navegador sin instalar nada. En la web no está el botón «Salir» (se cierra la pestaña), no se pueden agregar mapas de otras personas desde una carpeta y el progreso queda guardado en ese navegador. En un celular, desde el navegador, el juego arranca con la interfaz de PC: se puede cambiar en Opciones → Interfaz.
+
 ## Nuevo ícono de Monsters & Canons
 
 El monstruo rojo y el cañón de bronce estrenan ilustración en Android, Windows y Linux.

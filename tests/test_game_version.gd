@@ -60,7 +60,7 @@ func test_parse() -> void:
 
 func test_project_has_the_version_in_one_place() -> void:
 	assert_true(ProjectSettings.has_setting(GameVersion.SETTING), "project.godot trae config/version")
-	assert_eq(GameVersion.raw(), "beta", "hoy: beta")
+	assert_eq(GameVersion.raw(), "1.0.0", "RF-759: la 1.0.0 cerrada para itch.io")
 	var presets: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	assert_false(presets.contains("version/name=\"1.0.0\""), "Android no repite una versión inventada")
 	assert_true(presets.contains("version/name=\"\""), "Android toma la del proyecto")
@@ -80,7 +80,7 @@ func test_options_show_the_version_and_open_the_credits() -> void:
 	await get_tree().process_frame
 	var version: Label = options.get_node("%VersionLabel") as Label
 	assert_eq(version.text, GameVersion.label(GameVersion.raw()))
-	assert_true(version.text.begins_with("Beta"), "estamos en beta")
+	assert_eq(version.text, "Versión 1.0.0", "RF-759: la 1.0.0 ya no es beta")
 	var button: Button = options.get_node("%CreditsButton") as Button
 	assert_eq(button.text, "Ver créditos")
 	assert_true(button.is_visible_in_tree())

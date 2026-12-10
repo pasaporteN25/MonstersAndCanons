@@ -11,7 +11,7 @@
 		{
 			"id": "1.0.0",
 			"tipo": "presentacion",
-			"borrador": true,
+			"borrador": false,
 			"titulo": "Monsters & Canons 1.0",
 			"subtitulo": "Esto es lo que trae el juego completo.",
 			"novedades": [
