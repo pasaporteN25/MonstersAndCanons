@@ -550,9 +550,10 @@ func _on_dev_gold_changed() -> void:
 	DevMode.start_gold = -1 if _dev_auto.button_pressed else int(_dev_gold.value)
 
 
-## En el celular la carpeta de mapas no se ve (D-034): no se ofrece agregar mapas.
+## En el celular la carpeta de mapas no se ve (D-034), y en la web tampoco (RF-758: el guardado vive en el navegador):
+## no se ofrece agregar mapas.
 func can_add_maps() -> bool:
-	return not OS.has_feature("android")
+	return not OS.has_feature("android") and not OS.has_feature("web")
 
 
 ## RF-221: abre la carpeta de mapas (y la crea si todavía no existe). En la solapa de un modo propio,

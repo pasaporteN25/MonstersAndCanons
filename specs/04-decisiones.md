@@ -2084,3 +2084,11 @@ Lucas se dio de alta como desarrollador en Google Play y quiere subir el juego. 
 - **Fecha:** 2026-11-24 · **Estado:** Aceptada · **Decidió:** Lucas
 - **Decisión:** usar la ilustración aprobada para Google Play también en Android, Windows y Linux.
 - **Implementación:** conservar el PNG compartido y la copia para la ficha de Play. El generador histórico escribe fuera de los recursos del juego (RF-159, T600).
+
+### D-240 · Publicar la 1.0.0 en itch.io (web y descargable)
+- **Fecha:** 2026-12-10 · **Estado:** Aceptada · **Decidió:** Lucas (plataformas y cierre de versión); Claude propuso la forma técnica.
+- **Contexto:** Lucas se registró en itch.io (Q-05 ya lo elegía como canal gratuito) y quiere la versión web y la descargable. El juego seguía en «beta» y con las Novedades 1.0 en borrador.
+- **Decisión:** en itch se suben **Web, Windows y Linux**; Android sigue por Google Play (D-237) y no se sube APK a itch. Se cierra la **1.0.0** (`config/version` y Novedades aprobadas). La web se exporta **sin hilos**.
+- **Por qué sin hilos:** con hilos el navegador exige *cross-origin isolation* (SharedArrayBuffer). itch.io lo ofrece como opción experimental y rompe otras cosas (por ejemplo, ventanas emergentes y algunos navegadores de celular). El juego no usa hilos propios, y Godot 4.7 trae audio para la variante sin hilos.
+- **Alternativas descartadas:** (1) web con hilos: más requisitos y menos navegadores. (2) Subir también la APK a itch: Lucas eligió dejar Android en Play. (3) Seguir en beta: Lucas pidió cerrar la versión.
+- **Límite conocido:** en un navegador de celular el juego arranca con la interfaz de PC (`OS.has_feature("mobile")` es falso en la web); se puede elegir «Interfaz: Celular» en Opciones. No se cambia la detección automática sin consultarlo (va a sugerencias, §13).

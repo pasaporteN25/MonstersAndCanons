@@ -1847,3 +1847,10 @@ Orden, ejecutores y archivos de cada tarea: [`specs/tareas/M89-orquestacion.md`]
 ### T600 · Ícono compartido (RF-159, D-239)
 
 Usar `assets/icon.png` como fuente. `application/config/icon` lo suministra a la ventana y a los presets de Android, y `application/icon` lo suministra al ejecutable de Windows. Copiar el PNG de 512 × 512 a `art/play-store/icon_512.png` para la ficha.
+
+### M93 / T601 · itch.io y versión 1.0.0 (RF-758–759, D-240)
+
+- **Preset «Web»** (`preset.4` en `export_presets.cfg`): `variant/thread_support=false` (sin SharedArrayBuffer), `vram_texture_compression/for_desktop=true` y `for_mobile=false`, `html/canvas_resize_policy=2` (el lienzo sigue a la ventana; el estiramiento del proyecto mantiene 1280 × 720), sin PWA ni teclado virtual. Mismos filtros que la PC. Salida en `build/web/index.html` (itch.io busca `index.html` en la raíz del ZIP). `test_dev_mode.gd` admite el quinto preset y `tests/test_web_preset.gd` fija sus opciones.
+- **Diferencias en la web:** `MainMenu.quit_available(OS.has_feature("web"))` esconde «Salir» (`get_tree().quit()` no hace nada en un navegador) y `_fit_logo` cuenta los botones visibles; `LevelSelect.can_add_maps()` también da falso en la web (no hay carpeta que abrir). `user://` lo resuelve Godot con el almacenamiento del navegador (IndexedDB), sin código propio.
+- **Versión:** `config/version="1.0.0"`, la entrada 1.0.0 de `data/novedades/novedades.json` con `"borrador": false`, y `application/file_version`/`product_version` vacíos en el preset de Windows para que Godot use la del proyecto.
+- **Paquetes:** tres ZIP (`MonstersCanons-1.0.0-web|windows|linux.zip`), pasos en `specs/publicacion/itch.md`.

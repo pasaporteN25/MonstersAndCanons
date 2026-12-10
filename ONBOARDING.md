@@ -16,7 +16,7 @@
 | 3 | [Clonar el repositorio y abrir el proyecto](#3-clonar-y-abrir-el-proyecto) | Sí | F5 abre el menú principal |
 | 4 | [Comprobar los tests (GUT)](#4-tests-gut) | Sí | 145 tests en verde |
 | 5 | [Plantillas de exportación](#5-plantillas-de-exportación) | Para exportar | aparece `export_templates/4.7.2.stable` |
-| 6 | [Exportar para Windows](#6-exportar-para-windows-exe) | Para exportar | se crea `build/MonstersCanons.exe` |
+| 6 | [Exportar para Windows](#6-exportar-para-windows-exe) (Linux y web: §6.2 y §6.3) | Para exportar | se crea `build/MonstersCanons.exe` (y `build/web/index.html`) |
 | 7 | [Preparar Android](#7-android-apk) | Solo para el celular | se crea `build/MonstersCanons.apk` (y, para Google Play, `build/MonstersCanons.aab`, §7.5) |
 
 Las versiones exactas con las que se hizo el proyecto están en [Versiones de referencia](#versiones-de-referencia).
@@ -205,7 +205,7 @@ La spec M58 (RF-502) agrega en **Opciones** un selector **«Interfaz»**: *Autom
 - **Ver los menús del celular en la computadora:** **Opciones → Interfaz → Celular** y volver al menú principal (se ve en dos columnas). Para **capturas reales** de cada pantalla y un informe de qué botón queda fuera de la ventana o mide menos de 56 px: `godot --path . res://tools/capture_menus.tscn -- /carpeta/de/salida 1280x720 mobile` (o `pc`; hace falta ventana, no sirve `--headless`). En un celular apaisado 16:9 o 20:9 el juego dibuja siempre 1280 × 720 (en el 20:9 sobran franjas a los costados), así que 1280 × 720 es la medida que vale.
 - **Desplazar listas con el dedo:** en el celular, las listas de niveles, la Wiki, Opciones y Créditos se mueven arrastrando un dedo (aunque empiece sobre una tarjeta), con inercia. En la computadora con el modo celular forzado el mouse **no** arrastra listas: usar la rueda o la barra (un clic en la barra de la derecha).
 - **Mouse en Android** (DeX, Chromebook, teclado y mouse): en el modo celular un clic real hace de dedo (mapa, carrito, X, tilde, cruz); el clic que Android fabrica a partir de un toque se descarta. Ya no hace falta «Interfaz: PC». **Nunca se probó en un aparato real: si en DeX algo no responde o se duplica, anotar qué dispositivo era y ajustar `puntero_duplicado_ms` y `puntero_duplicado_px` en `data/ui/mobile_ui.json`.**
-- **La versión** (Opciones → «Créditos y versión» muestra «Beta») se cambia **solo** en `project.godot`, `config/version`. Al exportar un `.exe` hay que mirar que Windows tenga su `file_version` y `product_version` numéricos (hoy `0.0.0.0`, en `export_presets.cfg`); los dos presets de Android toman el nombre de versión del proyecto (su `version/name` está vacío) y tienen su propio `version/code`, que hay que subir en cada entrega. **Todavía no se exportó nada con este cambio.**
+- **La versión** (Opciones → «Créditos y versión» muestra «Versión 1.0.0») se cambia **solo** en `project.godot`, `config/version` (RF-554; hoy `1.0.0`, RF-759). Windows toma esa misma versión: `file_version` y `product_version` están vacíos en `export_presets.cfg`. Los dos presets de Android también toman el nombre de versión del proyecto (su `version/name` está vacío) y tienen su propio `version/code`, que hay que subir en cada entrega.
 
 ### 6.2 La versión para GNU/Linux
 
@@ -219,6 +219,14 @@ tar --mode=755 -czf build/MonstersCanons_linux.tar.gz -C build MonstersCanons.x8
 **En una computadora Linux:** `tar -xzf MonstersCanons_linux.tar.gz` y `./MonstersCanons.x86_64`. Si se copió el archivo suelto desde Windows, hay que darle permiso: `chmod +x MonstersCanons.x86_64`.
 
 > ⚠️ Desde Windows no se puede abrir, así que probarlo en una computadora Linux real sigue pendiente. Si falla al abrir, lo primero que hay que mirar es la terminal: el ejecutable imprime ahí sus errores.
+
+### 6.3 La versión web (itch.io, RF-758)
+
+```bash
+godot --headless --path . --export-release "Web" build/web/index.html
+```
+
+**✅ Comprobar:** en `build/web/` aparecen `index.html`, `index.js`, `index.wasm` (~40 MB), `index.pck` y los íconos. Es la variante **sin hilos** (D-240), así que no necesita cabeceras especiales. Para probarla en la computadora hace falta un servidor (abrir `index.html` con doble clic no anda): `python -m http.server 8060 -d build/web` y abrir `http://localhost:8060`. En la web el menú no muestra «Salir» y el guardado queda en el navegador. Para subirla a itch.io, con los ZIP de Windows y Linux: `specs/publicacion/itch.md`.
 
 ---
 
@@ -621,8 +629,8 @@ Tests: `-gtest=res://tests/test_tutorial_data.gd`, `test_tutorial_flow.gd`, `tes
 5. **Qué no se probó:** ningún celular real, y no se midió cuánto tarda la carga en un celular. Si en tu celular la barra se queda quieta unos instantes al final, es normal: armar la escena nueva ocupa al motor (la entrada sigue bloqueada ahí).
 ### T373 y T375 · Probar «Novedades de esta versión»
 
-**Sin tocar `config/version`** (hoy `beta`, donde la pantalla no sale sola). **Ver la pantalla:** **Opciones → «Créditos y versión» → «Novedades de esta versión»** abre la 1.0.0 con el rótulo «Borrador» arriba a la derecha. **✅ Comprobar:** cabecera completa sin deformación, siete medallones (48 px en PC / 64 px en celular), título y subtítulo debajo de la imagen, «Versión 1.0.0», la lista y «Entendido» siempre abajo; en modo celular (Opciones → Interfaz → Celular) la lista se desplaza con un dedo y ningún botón mide menos de 56 px; `Esc`, el «atrás» y «Entendido» cierran y el clic que cierra no activa nada del menú de atrás; al cerrar, el foco vuelve al botón. Abrirla desde Opciones **no** cambia el guardado (no aparece `news_version` con otro valor).
-**Probar que sale sola** (en una copia): en `project.godot` poné `config/version="1.0.0"`, pasá `"borrador"` a `false` en `data/novedades/novedades.json` y abrí el juego **como ejecutable** (desde el editor de Godot y en el modo de pruebas no sale). Sale una vez y se anota `"news_version": "1.0.0"` en el guardado; al volver a abrir no sale. **Revertí los dos cambios** antes de commitear. Con el archivo roto el menú abre normal. `godot --headless --path . -s tools/check_novedades.gd` da los errores en castellano.
+**Desde la 1.0.0 (RF-759, T601)** la versión es `1.0.0` y la entrada está aprobada (`"borrador": false`), así que la pantalla **sale sola** una vez al abrir el juego como ejecutable. **Volver a verla:** **Opciones → «Créditos y versión» → «Novedades de esta versión»** abre la 1.0.0, ya sin el rótulo «Borrador». **✅ Comprobar:** cabecera completa sin deformación, siete medallones (48 px en PC / 64 px en celular), título y subtítulo debajo de la imagen, «Versión 1.0.0», la lista y «Entendido» siempre abajo; en modo celular (Opciones → Interfaz → Celular) la lista se desplaza con un dedo y ningún botón mide menos de 56 px; `Esc`, el «atrás» y «Entendido» cierran y el clic que cierra no activa nada del menú de atrás; al cerrar, el foco vuelve al botón. Abrirla desde Opciones **no** cambia el guardado (no aparece `news_version` con otro valor).
+**Probar que sale sola:** abrí el juego **como ejecutable** (desde el editor de Godot y en el modo de pruebas no sale). Sale una vez y se anota `"news_version": "1.0.0"` en el guardado; al volver a abrir no sale. Con el archivo roto el menú abre normal. `godot --headless --path . -s tools/check_novedades.gd` da los errores en castellano.
 Tests: `-gtest=res://tests/test_news_data.gd`, `test_news_flow.gd`, `test_news_screen.gd`, `test_news_menu.gd` y los casos de `test_old_saves.gd`. Capturas: `godot --path . res://tools/capture_news.tscn -- <carpeta fuera del repo> 1280x720`.
 
 **Capturas del arte integrado (T375):** `godot --path . res://tools/capture_news.tscn -- /tmp/t375-captures 1280x720 official`. Captura los datos oficiales en PC y modo celular, al inicio y al final de la lista; no cambia la versión ni aprueba los textos. Para la proporción de celular real, repetir con `2400x1080` en otra carpeta. Usa `user://test_capture_news.json`, que borra al terminar. Estas capturas no reemplazan la prueba táctil en un equipo Android.

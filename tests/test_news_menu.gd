@@ -134,11 +134,14 @@ func test_broken_or_missing_file_opens_the_menu_normally() -> void:
 	assert_true((broken.get_node("%PlayButton") as Button).visible, "el menú abre como siempre")
 
 
-func test_the_official_file_shows_nothing_with_the_real_beta_version() -> void:
+func test_the_official_file_shows_the_approved_1_0_0_to_a_new_save() -> void:
+	# RF-759 (T601): la versión real es 1.0.0 y su entrada está aprobada, así que a un guardado nuevo le sale sola.
 	var menu: MainMenu = MENU_SCENE.instantiate() as MainMenu
 	menu.news_in_editor = false
+	menu.intro_path = "res://no/existe.json"
 	_viewport.add_child(menu)
-	assert_false(menu.news_screen.is_open(), "el archivo oficial no sale mientras la versión sea beta o no haya entrada aprobada")
+	assert_true(menu.news_screen.is_open(), "la 1.0.0 aprobada sale la primera vez")
+	assert_eq(SaveManager.news_version_seen(), "1.0.0", "y queda anotada para no repetirse")
 
 
 # --- Opciones (RF-607) ---

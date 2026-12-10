@@ -60,6 +60,7 @@ func _ready() -> void:
 	_editor_button.visible = editor_available(OS.has_feature("mobile"))  # RF-210
 	_editor_button.pressed.connect(func() -> void: open_tools.call())
 	_options_button.pressed.connect(_options.open)
+	_quit_button.visible = quit_available(OS.has_feature("web"))  # RF-758: el navegador no deja cerrar la pestaña
 	_quit_button.pressed.connect(get_tree().quit)
 	_options.closed.connect(_play_button.grab_focus)
 	# RF-383, RF-384: el modo de pruebas se prende y se apaga desde Opciones, solo acá (no en la pausa).
@@ -164,8 +165,13 @@ func _arrange_mobile_columns() -> void:
 func _fit_logo() -> void:
 	if _two_columns:
 		return
-	var buttons: int = 5 + (1 if _editor_button.visible else 0)
+	var buttons: int = 4 + (1 if _editor_button.visible else 0) + (1 if _quit_button.visible else 0)
 	_logo.custom_minimum_size.y = logo_height(size.y, buttons)
+
+
+## RF-758 (D-240): en la web «Salir» no hace nada (el navegador no deja cerrar la pestaña), así que no se muestra.
+static func quit_available(is_web: bool) -> bool:
+	return not is_web
 
 
 ## RF-210 (D-038): el editor es para todos, menos en el celular (se maneja con mouse y teclado); el
